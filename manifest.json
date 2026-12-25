@@ -1,0 +1,23 @@
+{
+  "name": "Danny Builds \u2014 Indie Studio Hub",
+  "short_name": "Danny Builds",
+  "description": "Zero-signup offline micro-PWAs built 100% on Android.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

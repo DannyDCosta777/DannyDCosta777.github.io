@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danny Builds — Zero-Signup Offline Micro-PWAs</title>
+  <meta name="description" content="Zero-signup, offline-first micro-PWAs built 100% on Android by Danny Builds. Try OrbitalZero365 and SubTrack free." />
+  <meta name="theme-color" content="#020617" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            midnight: '#020617',
+            mint: '#00F5A0',
+            indigoGlow: '#6366F1'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .bg-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .hero-glow {
+      background:
+        radial-gradient(600px circle at 20% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(500px circle at 85% 10%, rgba(0, 245, 160, 0.13), transparent 55%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 antialiased selection:bg-emerald-400/30">
+  <div class="hero-glow bg-grid min-h-screen">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-indigo-500 to-emerald-400 shadow-lg shadow-emerald-500/20 flex-shrink-0">
+            <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center text-white font-black text-sm tracking-tight">
+              DB
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight">Danny Builds</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                Indie Studio
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Zero-signup PWAs · Built 100% on Android</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="shareHubBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 transition-colors"
+          >
+            Share Hub
+          </button>
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle color theme"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            Light
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section class="mt-8 sm:mt-10 rounded-3xl bg-white/90 dark:bg-slate-900/75 backdrop-blur border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Built 100% on Android · No PC
+          </span>
+          <span id="countdownPill" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+            2027 Orbit Ready
+          </span>
+        </div>
+
+        <h1 class="mt-4 text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+          Clean offline apps with <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">zero signups</span> and zero subscriptions.
+        </h1>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+          Every app runs 100% locally in your browser, installs directly to your home screen, and keeps your data on your own device. Free forever—with optional one-time Pro unlocks.
+        </p>
+
+        <!-- Studio Stats Strip -->
+        <div class="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
+            <div class="text-lg sm:text-2xl font-black text-emerald-500 dark:text-[#00F5A0]">2</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Live PWAs</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
+            <div class="text-lg sm:text-2xl font-black text-indigo-500 dark:text-indigo-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Accounts Needed</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
+            <div class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white">100%</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Local &amp; Offline</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <div class="mt-8 flex items-center justify-between gap-3 flex-wrap">
+        <h2 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Shipped Apps</h2>
+        <div id="filterGroup" class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors">All (2)</button>
+          <button type="button" data-filter="productivity" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Productivity</button>
+          <button type="button" data-filter="finance" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Finance</button>
+        </div>
+      </div>
+
+      <!-- Apps Grid -->
+      <section id="appsGrid" class="mt-4 grid grid-cols-1 gap-4">
+
+        <!-- App 1: OrbitalZero365 -->
+        <article data-category="productivity" class="app-card card-hover rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20 flex-shrink-0">
+                O
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">OrbitalZero365</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-[#00F5A0] border border-emerald-500/30">
+                    NEW · 2027
+                  </span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  365-day neon habit &amp; "No Zero Days" solar-orbit heatmap tracker. Tap to log Done, flag red Zero Days, and export a 1080×1080 Share Orbit Card in one tap.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">52-Week Neon Grid</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">1-Tap Share Card PNG</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">4 Neon Glow Themes</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">Free + $4.99 Lifetime Pro</span>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://dannydcosta777.github.io/orbitalzero365/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition-colors"
+            >
+              Launch OrbitalZero365 &rarr;
+            </a>
+            <a
+              href="https://dannybuilds777.gumroad.com/l/dssllc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition-colors"
+            >
+              Pro ($4.99+)
+            </a>
+            <a
+              href="https://github.com/DannyDCosta777/orbitalzero365"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- App 2: SubTrack -->
+        <article data-category="finance" class="app-card card-hover rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-rose-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-indigo-500/20 flex-shrink-0">
+                S
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">SubTrack</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                    v3 LIVE
+                  </span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Private offline subscription &amp; free-trial tracker. Stop losing money to forgotten renewals with trial countdowns, split-cost math, 12-month spike forecasts, and dark Share Cards.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">Free-Trial Countdowns</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">Split-Cost ÷2 to ÷6</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">12-Month Spike Chart</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">Free + $4.99 Lifetime Pro</span>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://dannydcosta777.github.io/subtrack/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+            >
+              Launch SubTrack &rarr;
+            </a>
+            <a
+              href="https://dannybuilds777.gumroad.com/l/subtrack-pro"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-colors"
+            >
+              Pro ($4.99+)
+            </a>
+            <a
+              href="https://github.com/DannyDCosta777/subtrack"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Socials & Follow -->
+      <section class="mt-8 rounded-3xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Follow the Build</h2>
+          <span class="text-[11px] text-slate-400 dark:text-slate-500">Building in public on Android</span>
+        </div>
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <a href="https://www.youtube.com/@DannyDCosta777" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            YouTube
+          </a>
+          <a href="https://www.instagram.com/dannybuilds777/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-pink-500/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            Instagram
+          </a>
+          <a href="https://x.com/Dannydcosta777" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            X / Twitter
+          </a>
+          <a href="https://github.com/DannyDCosta777" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            GitHub
+          </a>
+          <a href="https://dannybuilds777.gumroad.com/" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            Gumroad
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-8 pb-4 text-center text-xs text-slate-500 dark:text-slate-500">
+        &copy; <span id="footerYear">2026</span> Danny Builds &middot; Zero-Signup Offline Micro-PWAs
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+  ></div>
+
+  <script>
+    const THEME_KEY = 'dannybuilds_hub_theme';
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const shareHubBtn = document.getElementById('shareHubBtn');
+    const filterGroup = document.getElementById('filterGroup');
+    const countdownPill = document.getElementById('countdownPill');
+    const footerYear = document.getElementById('footerYear');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      themeToggleBtn.textContent = isDark ? 'Light' : 'Dark';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+
+    (function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
+      applyTheme(saved);
+    })();
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(currentlyDark ? 'light' : 'dark');
+    });
+
+    // Live 2027 countdown pill
+    (function updateCountdown() {
+      const now = new Date();
+      footerYear.textContent = String(now.getFullYear());
+      const jan1 = new Date(2027, 0, 1);
+      const diffDays = Math.ceil((jan1 - now) / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) {
+        countdownPill.textContent = `T-minus ${diffDays}d to 2027`;
+      } else if (now.getFullYear() === 2027) {
+        const dayOfYear = Math.floor((now - jan1) / (1000 * 60 * 60 * 24)) + 1;
+        countdownPill.textContent = `2027 Orbit · Day ${dayOfYear} of 365`;
+      } else {
+        countdownPill.textContent = '2027 Orbit Ready';
+      }
+    })();
+
+    // Category filter
+    filterGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors'
+          : 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors';
+      });
+      document.querySelectorAll('.app-card').forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+      });
+    });
+
+    // Share Hub link with fallback
+    shareHubBtn.addEventListener('click', async () => {
+      const hubUrl = 'https://dannydcosta777.github.io/';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Danny Builds — Zero-Signup Offline PWAs', text: 'Check out OrbitalZero365 & SubTrack — built 100% on Android.', url: hubUrl });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(hubUrl);
+        showToast('Copied dannydcosta777.github.io!');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = hubUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied dannydcosta777.github.io!');
+      }
+    });
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+</script>
+</body>
+</html>
