@@ -1,39 +1,38 @@
 <div align="center">
 
-<img src="./icon-512.png" alt="SubTrack App Icon" width="96" />
+<img src="./icon-512.png" alt="Danny Builds" width="96" />
 
-# SubTrack v3
+# Danny Builds — Indie Studio Hub
 
-**Private, zero-signup subscription & free-trial tracker PWA.**
-*Stop losing money to forgotten renewals · 100% offline · Built entirely on Android.*
+**Zero-signup, offline-first micro-PWAs built 100% on an Android phone (no PC).**
 
-[![Live App](https://img.shields.io/badge/LIVE_APP-LAUNCH_NOW-6366F1?style=for-the-badge)](https://dannydcosta777.github.io/subtrack/)
-[![Pro Lifetime](https://img.shields.io/badge/PRO_LIFETIME-$4.99+-00F5A0?style=for-the-badge)](https://dannybuilds777.gumroad.com/l/subtrack-pro)
-[![Offline PWA](https://img.shields.io/badge/PWA-100%25_OFFLINE-020617?style=for-the-badge)](https://dannydcosta777.github.io/subtrack/)
+[![Live Hub](https://img.shields.io/badge/LIVE_HUB-VISIT_SITE-00F5A0?style=for-the-badge)](https://dannydcosta777.github.io/)
+[![Built on Android](https://img.shields.io/badge/BUILT_ON-100%25_ANDROID-6366F1?style=for-the-badge)](https://github.com/DannyDCosta777)
+[![Zero Signup](https://img.shields.io/badge/PRIVACY-ZERO_SIGNUP-020617?style=for-the-badge)](https://dannydcosta777.github.io/)
 
 </div>
 
 ---
 
-## Why SubTrack?
-Most subscription trackers ask for your bank login or charge $9/month just to remind you to cancel a free trial. **SubTrack** runs 100% locally in your browser—track every monthly/yearly bill, catch trials before they charge, and split shared plans in seconds.
+## Shipped Apps
 
-## Free vs. Lifetime Pro ($4.99+ One-Time)
+| App | Category | Highlights | Links |
+| :--- | :--- | :--- | :--- |
+| **OrbitalZero365** | Productivity (2027) | 365-day neon habit & "No Zero Days" heatmap, 1-tap 1080x1080 Share Card, 4 Neon Glow themes | [Launch App](https://dannydcosta777.github.io/orbitalzero365/) · [Pro ($4.99+)](https://dannybuilds777.gumroad.com/l/dssllc) · [Repo](https://github.com/DannyDCosta777/orbitalzero365) |
+| **SubTrack v3** | Personal Finance | Subscription & free-trial countdowns, split-cost math (`÷2`–`÷6`), 12-month spike forecast | [Launch App](https://dannydcosta777.github.io/subtrack/) · [Pro ($4.99+)](https://dannybuilds777.gumroad.com/l/subtrack-pro) · [Repo](https://github.com/DannyDCosta777/subtrack) |
 
-| Feature | Free Forever | Lifetime Pro ($4.99+) |
-| :--- | :---: | :---: |
-| Monthly & Yearly Burn-Rate Dashboard | Included | Included |
-| Free-Trial Countdown Badges & Quick-Add Presets | Included | Included |
-| Split-Cost Math (`÷2` to `÷6` Shared Plans) | Included | Included |
-| 1-Tap 1080×1080 Dark-Mode Share Card PNG | Included | Included |
-| Multi-Currency + JSON Backup / Restore | Included | Included |
-| Active Subscriptions Limit | Up to 5 | **Unlimited** |
-| 12-Month Renewal Spike Forecast Chart & CSV Export | — | **Included** |
+## Studio Philosophy
+- **100% Local-First:** Your data stays in your browser (`localStorage`) with free JSON Backup & Restore.
+- **Installable Offline PWAs:** Add straight to your phone's home screen—fast, lightweight, zero app-store bloat.
+- **No Subscriptions to Track Your Life:** Generous free tiers forever, with optional **$4.99 one-time** lifetime Pro licenses.
 
-## Install on Your Phone (10 Seconds)
-1. Open **[SubTrack](https://dannydcosta777.github.io/subtrack/)** in Chrome or Safari.
-2. Tap **Add to Home Screen** (or **Install App**) to run it fullscreen and 100% offline.
+## Follow the Build
 
-## More by Danny Builds
-- **[Danny Builds Studio Hub](https://dannydcosta777.github.io/)** — All zero-signup offline micro-PWAs
-- **[OrbitalZero365](https://dannydcosta777.github.io/orbitalzero365/)** — 365-day neon habit & No Zero Days tracker for 2027
+<div align="center">
+
+[![YouTube](https://img.shields.io/badge/YouTube-Danny_Builds-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@DannyDCosta777)
+[![Instagram](https://img.shields.io/badge/Instagram-@dannybuilds777-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/dannybuilds777/)
+[![X](https://img.shields.io/badge/X-@Dannydcosta777-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Dannydcosta777)
+[![Gumroad](https://img.shields.io/badge/Gumroad-Pro_Store-FF90E8?style=for-the-badge&logo=gumroad&logoColor=black)](https://dannybuilds777.gumroad.com/)
+
+</div>
